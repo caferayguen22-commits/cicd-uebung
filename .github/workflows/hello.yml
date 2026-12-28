@@ -13,3 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "tschuess"
+
+  nur-main:
+      needs: tschuess
+      if: github.ref == 'refs/heads/main'
+      runs-on: ubuntu-latest
+      steps:
+        - run: echo "nur auf main"
