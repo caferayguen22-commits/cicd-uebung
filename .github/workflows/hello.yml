@@ -15,8 +15,21 @@ jobs:
       - run: echo "tschuess"
 
   nur-main:
-      needs: tschuess
-      if: github.ref == 'refs/heads/main'
-      runs-on: ubuntu-latest
-      steps:
-        - run: echo "nur auf main"
+    needs: tschuess
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "nur auf main"
+
+  tests:
+    needs: hallo
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest
