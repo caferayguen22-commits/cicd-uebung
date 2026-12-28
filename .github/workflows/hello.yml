@@ -8,8 +8,8 @@ jobs:
     steps:
       - run: echo "hello"
 
-    tschuess:
-      needs: hallo
-      runs-on: ubuntu-latest
-      steps:
-        - run: echo "tschuess"
+  tschuess:
+    needs: hallo
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "tschuess"
