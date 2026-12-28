@@ -7,3 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "hello"
+
+    tschuess:
+      needs: hallo
+      runs-on: ubuntu-latest
+      steps:
+        - run: echo "tschuess"
